@@ -4,28 +4,38 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:b="clr-namespace:yuni.Behaviors"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:yuni"
+        DataContext="{Binding MainViewModel, Source={StaticResource ServiceLocator}}"
         mc:Ignorable="d"
-        Title="ゆに" 
+        Title="ゆに"
         Height="280" Width="180"
+        Left="{Binding Location.X}" Top="{Binding Location.Y}"
         ResizeMode="NoResize"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
         Topmost="True">
     <Grid>
-        <Image
+        <Grid>
+            <Image
             x:Name="hukidashi"
             Source="pack://application:,,,/huki.png"
             VerticalAlignment="Top" />
+            <i:Interaction.Behaviors>
+                <b:ShowChoicesBehavior
+                    ShowChoicesCommand="{Binding MainViewModel.ShowTodoWindowCommand,
+                        Source={StaticResource ServiceLocator}}" />
+            </i:Interaction.Behaviors>
+        </Grid>
         <TextBlock
             Name="textBlock"
             FontSize="20"
             VerticalAlignment="Center" HorizontalAlignment="Center"
             Margin="10,-155,0,18"
             FontFamily="Yu Gothic UI Light" />
-        <Image 
+        <Image
             Source="pack://application:,,,/yuni.png"
             VerticalAlignment="Bottom" Margin="0,0,0,0">
             <Image.ContextMenu>
@@ -34,6 +44,5 @@
                 </ContextMenu>
             </Image.ContextMenu>
         </Image>
-
     </Grid>
 </Window>
